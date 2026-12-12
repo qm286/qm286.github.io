@@ -5,6 +5,13 @@ layout: default
 <h2 class="ap-project-title-single">{{page.title}}</h2>
 <p class="ap-project-timestamp-single">{{page.year}}</p>
 
+{% if content %}
+<div class="ap-project-content">
+    
+    {{content}}
+</div>
+{% endif %}
+
 {% if page.images %}
 <div class="ap-project-gallery">
     {% for image in page.images %}
@@ -20,12 +27,6 @@ layout: default
 <p class="ap-project-url-single">URL: <a href="{{page.project-url}}" target="_blank">{{page.project-url}}</a></p>
 {% endif %}
 
-{% if content %}
-<div class="ap-project-content">
-    <h2>Project Details</h2>
-    {{content}}
-</div>
-{% endif %}
 {% if site.disqus.shortname %}
   {% include disqus.html %}
 {% endif %}

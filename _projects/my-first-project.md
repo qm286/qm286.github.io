@@ -1,9 +1,15 @@
 ---
-title: Telemetry - Trip Range Estimator for Electric Scooters
 layout: project
 year: June 2025 - August 2025
+title: E-Scooter Battery Telemetry for a Trip-Range Estimator
+order: 1
+featured: true
+excerpt: "Live battery and speed data for an electric scooter, the data behind a real-time trip-range estimator: an ESP32 reads the battery and the motor speed and streams both to an Android app over Bluetooth, and the app computes the remaining distance. The scooter's battery board had no datasheet, so I reverse-engineered its RS485 protocol byte by byte and filtered the motor's Hall-sensor glitches in software."
+highlights:
+  - "Reverse-engineered the undocumented RS485 protocol of the battery management board (BMS) by sniffing the vendor app's traffic, then decoded its 308-byte response frame."
+  - "Removed ~50 ns glitch pulses from the motor Hall-sensor signal in software: 100% of glitch noise eliminated, 99.9% speed accuracy."
+  - "Streamed speed, voltage and state of charge to an Android app over BLE using a 12-byte frame I defined."
 project-url: https://github.com/qm286/Decode-E-scooter-Battery
-excerpt: Developed a trip range estimation system for electric scooters by integrating sensing hardware, embedded firmware, and data communication. Worked with protocols such as RS485, UART, and BLE to collect, process, and transmit battery and motion data.
 project-image: assets/images/projects/telemetry/img1.png
 thumbnails:
   - assets/images/projects/telemetry/img1.png
@@ -19,19 +25,30 @@ images:
   - src: assets/images/projects/telemetry/detail-7.png
   - src: assets/images/projects/telemetry/detail-8.png
 tags: [Low-level C Programming, Signal Analysis, Reverse-Engineering, Android OS, Bluetooth GATT, ESP32, Saleae Logic, Prototyping]
-order: 2
 comments: true
 ---
+## Goal and result
 
-- I built a device to estimate the trip range based on real-time data. This device consist of an ESP32 microcontroller (MCU), a RS485-TTL communication module.
-The ESP32 MCU with built-in Bluetooth hardware layer sends the scooter data (speed, remaining battery, trip estimation) to an Android OS device via "BLE-notify" method. 
-The MCU also collect battery data via RS485-TTL modules and speed data directly from motor by pulse-counting method. Its program has filter algorithm so that 98% of glitch noise will be dismissed.
-The RS485-TTL communcation module was in charge of communicating (in the RS485 protocol) between the MCU and the Battery Management System (BMS) circuit board.
+**Goal.** A trip-range estimator needs live, trustworthy numbers from the scooter: how much charge is left, how fast it is going, how hard the battery is working. The scooter's battery management board (BMS) gave none of that out, and its vendor shipped no datasheet or register map.
 
-- I collected the speed directly from motor (through software-based filter with 99.9% accuracy). 
-I analyzed them using the Logic Analyzer from Saleae Logic. 
-The signal was from Hall sensor, since the Hall-effect caused glitch noise every 50 nanoseconds, so I developed an algorithm that filtered out 100% of noise, leaving fresh digital signal streaming.
+**Result.** An ESP32 now reads the battery data over RS485 and the motor speed from a Hall sensor, and streams both to an Android app over BLE, where the remaining distance is computed. Speed accuracy is 99.9% and 100% of the sensor's glitch noise is removed. I also repaired the battery board itself.
 
-- I also reverse-engineered the data protocol from battery mainboard (byte by byte) to get battery-related data. 
-The BMS product model is JK-BD6A20s10p, manufactured by the Chengdu Jikong, came without datasheet / register map to extract data. 
-I decoded the datastreaming between its and their official software called JK-BMS, using third-party app called Serial Port Monitor. I recorded many bytes and translated them back to the battery-related specification.
+## The three hard problems
+
+**1. Getting data out of a board with no documentation.** The manufacturer's Modbus documentation did not work: every register read I tried was rejected. So I stopped treating the datasheet as the truth, connected an RS485-to-USB adapter, and watched what the vendor's own Windows app sent to the board. Its exchange was two initialization commands followed by a query every 400 ms, and each query returned a 308-byte frame. The ESP32 only had to replay that sequence.
+
+**2. Decoding 308 bytes.** I mapped the frame byte by byte in a spreadsheet: capture a frame, compare the bytes that change with the numbers the vendor app displays, force a known state change, repeat. The key discovery was that multi-byte values are stored little-endian, which unlocked most fields: cell voltages, signed current (negative while discharging), state of charge, remaining and total capacity, and pack voltage. Not all 308 bytes are decoded; I decoded the ones the dashboard needs.
+
+**3. A noisy speed signal.** Speed comes from pulse counting on the motor's Hall-effect sensor. Using a Saleae logic analyzer I found a ~50 ns glitch on every pulse. I fixed it in software, with a filter on the pulse signal, not with extra hardware, and speed accuracy is 99.9%.
+
+## How the system fits together
+
+- **Scooter side:** ESP32 microcontroller with an RS485-TTL module (UART with a direction-control pin) for the battery board, and a GPIO plus timer for the Hall pulses.
+- **Link:** an ESP32 BLE GATT server notifies a 12-byte frame (speed, voltage, state of charge) to the phone.
+- **Phone side:** an Android (Kotlin) client receives the data, shows it live, and computes the remaining distance. The ESP32 does not do that calculation.
+- **Repair:** I found and replaced a shorted MOSFET and PSRAM components on the battery board and fixed a short on the battery line by debugging down to the transistor level.
+- **Prototype:** wired on a pre-made blank PCB.
+
+## Tools and stack
+
+C/C++ on ESP32 (BLE GATT notify, UART/RS485), Kotlin (Android), Saleae Logic analyzer, Serial Port Monitor, Excel for the byte map. Source: [github.com/qm286/Decode-E-scooter-Battery](https://github.com/qm286/Decode-E-scooter-Battery).

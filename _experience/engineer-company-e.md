@@ -2,9 +2,9 @@
 title: President (Highschool)
 institute: Young Creation Club - Highschool Robotics Club - Le Quy Don Highschool for the Gifted
 institute-url: https://www.facebook.com/YCCLQD
-duration: June 2023 - June 2023
-excerpt: "I served the school official robotics club as a president. I held a robotics competition for 40+ highschool students among Danang city, where I did training in mechanical design on OnShape CAD software, wiring the circuit, and programming and debugging on Arduino IDE platform. I also help a workshop event about robotics with the guest speaker from Vietnam Team joining FIRST Global Challenge in 2023. Also, I helped connecting students with the LYDINC, open access to laboratory devices and 3D printer."
-order: 2
+duration: August 2022 - August 2023
+excerpt: "Led a 10-member e-board and organized the Young Cyborg Competition, a robotics contest for 40+ high-school students across Da Nang. Trained about 20 club members in wiring, soldering and Arduino programming, hosted a workshop with a speaker from Vietnam's FIRST Global Challenge 2023 team, and arranged lab and 3D-printer access with LYDINC."
+order: 5
 images:
   - assets/images/experience/company-e/img1.jpg
   - assets/images/experience/company-e/img2.jpg

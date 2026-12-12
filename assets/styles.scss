@@ -337,6 +337,24 @@ a:hover {
     font-size: 16px;
 }
 
+.ap-project-badge {
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $link;
+    margin: 0px 0px 6px;
+}
+
+.ap-project-highlights {
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    line-height: 1.35em;
+    margin: 8px 0px 6px;
+    padding-left: 20px;
+}
+
 .ap-project-tags {
     font-family: "DM Sans", sans-serif;
     font-size: 14px;
@@ -577,6 +595,7 @@ a:hover {
     font-size: 28px;
     font-weight: 600;
     color: #000 !important;
+    line-height: 1.2em;
     margin-bottom: 4px;
 }
 
@@ -732,6 +751,23 @@ textarea {
     .ap-container {
         margin: 0 auto;
         margin-top: 32px;
+    }
+}
+
+/* Phones: shrink the avatar so the name and links are not squeezed into a narrow column */
+@media (max-width: 600px) {
+    .ap-header {
+        gap: 14px;
+    }
+
+    .ap-avater {
+        height: 96px;
+        width: 96px;
+        border-radius: 20px;
+    }
+
+    .ap-title {
+        font-size: 26px;
     }
 }
 

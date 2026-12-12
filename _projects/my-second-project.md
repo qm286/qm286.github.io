@@ -1,9 +1,10 @@
 ---
-title: High School Robotics Projects - Local Competition
 layout: project
 year: May 2022 - August 2024
+title: Autonomous Turret Robot — High School Competition
+order: 3
+excerpt: "A competition robot that drives autonomously and aims a pan/tilt turret to shoot balls. I wrote firmware, designed a 2-layer breakout-shield PCB, and led a three-student sub-team that cut the build from about three months to one."
 project-url:
-excerpt: Integrating embedded firmware on robots, IMU sensing, DC / brushless motor control, PCB design, and mechanical prototyping. Worked with Arduino Mega, STM32, SPI, I2C, PWM generation, electrical wiring, and system-level debugging.
 project-image: assets/images/projects/highschool-robotics/thumb1.jpg
 thumbnails:
   - assets/images/projects/highschool-robotics/thumb1.jpg
@@ -17,12 +18,8 @@ images:
   - src: assets/images/projects/highschool-robotics/detail-5.jpg
   - src: assets/images/projects/highschool-robotics/detail-6.jpg
 tags: [Embedded Firmware, Robotics, STM32, Arduino, IMU, PID Control, PCB Design, 3D Printing, Sensors, Prototyping]
-order: 1
 comments: true
 ---
-
-- I programmed Arduino Mega and STM32 microcontrollers to read IMU and remote-controller data via SPI and I2C, then used that data for chassis motion and turret actuation.
-- I implemented PID control for drivetrain motion, tuning the parameters to reduce drift and improve control stability.
-- I modified MPU6050 internal registers through I2C to adjust the sensor sample rate for real-time control requirements, and programmed timer/counter registers to generate PWM signals for motor drivers and stepper control.
-- I designed a 2-layer PCB shield in Altium with I2C/UART/SPI ports, reducing wiring time during prototyping by about 50%.
-- I designed and 3D-printed custom robot parts, organized the wiring harness to reduce motor-induced noise, and helped lead a sub-team of three students to finish the project faster.
+- **Result:** the robot drove its chassis autonomously and swept a turret (180° pan, 90° tilt) that shot balls through a motor-driven wheel mechanism. I led the three-student sub-team that shortened the build from about three months to about one month.
+- **Firmware:** on Arduino Mega and STM32, I read an MPU6050 IMU over I2C (50 Hz) and remote-controller data over SPI, tuned a PID loop for drift-free drivetrain motion, and wrote timer/counter registers directly to generate PWM for the motor drivers and the stepper driver. I also rewrote MPU6050 registers over I2C to change its sample rate.
+- **Hardware:** I designed a 2-layer Altium PCB shield with I2C/UART/SPI ports that cut prototype wiring time by about 50%, 3D-printed the turret and shooter parts in Fusion 360, and organized the wiring harness to isolate motor-induced noise.

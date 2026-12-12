@@ -5,12 +5,47 @@ layout: default
     {{site.career-objective}}
 </div>
 
+{% if site.collection_option['projects']['visibility'] == true %}
+<div class="ap-line"></div>
+<!-- PROJECTS: the main (featured) project comes first, then supporting ones -->
+<div class="ap-block">
+    <p class="ap-subtitle">{{site.collection_option['projects']['label']}}</p>
+    {% assign sorted_projects = site.projects | sort: "order" %}
+    {% for project in sorted_projects %}
+    <div class="ap-project{% if project.featured %} ap-project--featured{% endif %}">
+        {% if project.featured %}<p class="ap-project-badge">Main project</p>{% endif %}
+        {% if project.thumbnails %}
+        <div class="ap-project-thumbnails">
+            {% for thumb in project.thumbnails %}
+            <a href="{{project.url}}"><img class="ap-project-thumbnail" src="{{thumb | relative_url}}" alt="{{project.title}}"/></a>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <a class="ap-project-title" href="{{project.url}}">{{project.title}}</a>
+        <p class="ap-project-year">{{project.year}}</p>
+        <p class="ap-project-excerpt">{{project.excerpt}}</p>
+        {% if project.highlights %}
+        <ul class="ap-project-highlights">
+            {% for h in project.highlights %}<li>{{h}}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        <p class="ap-project-tags">
+            {% for tag in project.tags %}
+            <span class="ap-project-chip">{{tag}}</span>
+            {% endfor %}
+        </p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
 {% if site.collection_option['experience']['visibility'] == true %}
 <div class="ap-line"></div>
 <!-- WORK EXPERIENCE -->
 <div class="ap-block">
     <p class="ap-subtitle">{{site.collection_option['experience']['label']}}</p>
-    {% for experience in site.experience %}
+    {% assign sorted_experience = site.experience | sort: "order" %}
+    {% for experience in sorted_experience %}
     <div class="ap-experience">
         <p class="ap-experience-title">{{experience.title}}, <a href="{{experience.institute-url}}">{{experience.institute}}</a></p>
         <p class="ap-experience-year">{{experience.duration}}</p>
@@ -67,33 +102,6 @@ layout: default
 </div>
 {% endif %}
 
-{% if site.collection_option['projects']['visibility'] == true %}
-<div class="ap-line"></div>
-<!-- PROJECTS -->
-<div class="ap-block">
-    <p class="ap-subtitle">{{site.collection_option['projects']['label']}}</p>
-    {% for project in site.projects reversed %}
-    <div class="ap-project">
-        {% if project.thumbnails %}
-        <div class="ap-project-thumbnails">
-            {% for thumb in project.thumbnails %}
-            <a href="{{project.url}}"><img class="ap-project-thumbnail" src="{{thumb | relative_url}}" alt="{{project.title}}"/></a>
-            {% endfor %}
-        </div>
-        {% endif %}
-        <a class="ap-project-title" href="{{project.url}}">{{project.title}}</a>
-        <p class="ap-project-year">{{project.year}}</p>
-        <p class="ap-project-excerpt">{{project.excerpt}}</p>
-        <p class="ap-project-tags">
-            {% for tag in project.tags %}
-            <span class="ap-project-chip">{{tag}}</span>
-            {% endfor %}
-        </p>
-    </div>
-    {% endfor %}
-
-</div>
-{% endif %}
 
 {% if site.collection_option['publications']['visibility'] == true %}
 <div class="ap-line"></div>
