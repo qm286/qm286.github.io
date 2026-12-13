@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Syne:wght@600&display=swap" rel="stylesheet">
-    <title>{{site.name}} - {{page.title}}</title>
+    {% if page.layout == 'about' %}<title>{{site.name}} - {{site.tagline}}</title>
+    {% else %}<title>{{ page.short_title | default: page.title }} - {{site.name}}</title>{% endif %}
     <meta name="description" content="{{ site.hero.sub | escape }}">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href={{"assets/redesign.css" | relative_url}}>
