@@ -17,6 +17,7 @@ paginate_path: "/blog/page:num/"
 
 # Resume PDF shown as a download button (replace the file to update it)
 resume: files/Minh_Tran_Resume.pdf
+portfolio: files/Minh_Tran_Portfolio.pdf
 
 # Social Information
 social:
