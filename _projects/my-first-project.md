@@ -39,6 +39,18 @@ images:
     caption: "Vendor monitor software"
   - src: assets/images/projects/telemetry/detail-1.png
     caption: "App readout"
+deck:
+  problems:
+    - title: "No documentation"
+      text: "The vendor's Modbus datasheet did not work. I watched the vendor app's RS485 traffic instead."
+    - title: "Decoding 308 bytes"
+      text: "Mapped the frame byte by byte against the vendor app's numbers. Values are little-endian."
+    - title: "A noisy speed signal"
+      text: "~50 ns glitches on every Hall pulse. Removed with a software filter: 99.9% speed accuracy."
+  limits:
+    - "Not all 308 bytes are decoded, only the fields the dashboard needs."
+    - "Prototype on a pre-made blank board; I did not design a PCB for it."
+    - "Remaining distance is computed in the Android app, not on the ESP32."
 tags: [Low-level C Programming, Signal Analysis, Reverse-Engineering, Android OS, Bluetooth GATT, ESP32, Saleae Logic, Prototyping]
 comments: false
 ---
