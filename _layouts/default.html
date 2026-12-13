@@ -28,6 +28,8 @@
                 {% else %}
                 <a class="h" href="{{ '/' | relative_url }}#projects">&larr; All projects</a>
                 {% endif %}
+                {% if site.social['github']['visibility'] == true %}<a class="h2" href="https://github.com/{{site.social['github']['handle']}}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+                {% if site.social['linkedin']['visibility'] == true %}<a class="h2" href="https://linkedin.com/in/{{site.social['linkedin']['handle']}}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
                 {% if site.social['email']['visibility'] == true %}<a class="cta" href="mailto:{{site.social['email']['mail']}}">Email me</a>{% endif %}
             </nav>
         </div>

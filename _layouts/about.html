@@ -9,9 +9,13 @@ layout: default
     <div class="pills">
       <span class="pill on">Open to internships</span>
       {% for pill in site.hero.pills %}<span class="pill">{{ pill }}</span>{% endfor %}
-      {% if site.social['github']['visibility'] == true %}<a class="pill" href="https://github.com/{{ site.social['github']['handle'] }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
     </div>
   </div>
+  <div class="actions">
+      {% if site.social['email']['visibility'] == true %}<a class="btn p lg" href="mailto:{{ site.social['email']['mail'] }}">Email me</a>{% endif %}
+      {% if site.social['github']['visibility'] == true %}<a class="btn lg" href="https://github.com/{{ site.social['github']['handle'] }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      {% if site.social['linkedin']['visibility'] == true %}<a class="btn lg" href="https://linkedin.com/in/{{ site.social['linkedin']['handle'] }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+    </div>
 </section>
 
 <section id="projects">
