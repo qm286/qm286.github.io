@@ -1,0 +1,32 @@
+<svg class="diag diag-d" viewBox="0 0 1000 280" role="img" aria-label="Block diagram: battery board to ESP32 over RS485; motor Hall sensor to ESP32; ESP32 to Android app over BLE">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b625c"/></marker></defs>
+<g font-family="DM Sans,sans-serif" font-size="14">
+<rect x="0" y="15" width="200" height="90" rx="12" fill="#fff" stroke="#e8e2dc"/><text x="100" y="52" text-anchor="middle" font-weight="600">Battery board (BMS)</text><text x="100" y="74" text-anchor="middle" fill="#6b625c" font-size="12">no datasheet</text>
+<rect x="0" y="175" width="200" height="90" rx="12" fill="#fff" stroke="#e8e2dc"/><text x="100" y="212" text-anchor="middle" font-weight="600">Motor Hall sensor</text><text x="100" y="234" text-anchor="middle" fill="#6b625c" font-size="12">~50 ns glitch every pulse</text>
+<rect x="420" y="35" width="240" height="210" rx="14" fill="#862B0D"/><text x="540" y="95" text-anchor="middle" fill="#fff" font-weight="600" font-size="20">ESP32</text>
+<text x="540" y="128" text-anchor="middle" fill="#f6e9e3" font-size="13">replays the vendor app's commands</text><text x="540" y="152" text-anchor="middle" fill="#f6e9e3" font-size="13">filters the Hall pulses</text><text x="540" y="176" text-anchor="middle" fill="#f6e9e3" font-size="13">builds the BLE frame</text>
+<line x1="200" y1="60" x2="418" y2="60" stroke="#6b625c" stroke-width="2" marker-end="url(#ar)"/>
+<text x="310" y="42" text-anchor="middle" font-size="13" font-weight="600">RS485 + direction pin</text>
+<text x="310" y="82" text-anchor="middle" font-size="12" fill="#6b625c">query every 400 ms</text><text x="310" y="99" text-anchor="middle" font-size="12" fill="#6b625c">308-byte reply</text>
+<line x1="200" y1="220" x2="418" y2="220" stroke="#6b625c" stroke-width="2" marker-end="url(#ar)"/>
+<text x="310" y="202" text-anchor="middle" font-size="13" font-weight="600">GPIO + timer</text>
+<text x="310" y="242" text-anchor="middle" font-size="12" fill="#6b625c">software filter removes</text><text x="310" y="259" text-anchor="middle" font-size="12" fill="#6b625c">100% of the glitches</text>
+<line x1="660" y1="140" x2="788" y2="140" stroke="#6b625c" stroke-width="2" marker-end="url(#ar)"/>
+<text x="724" y="108" text-anchor="middle" font-size="13" font-weight="600">BLE GATT</text><text x="724" y="125" text-anchor="middle" font-size="13" font-weight="600">notify</text>
+<text x="724" y="162" text-anchor="middle" font-size="12" fill="#6b625c">12-byte frame</text><text x="724" y="179" text-anchor="middle" font-size="12" fill="#6b625c">speed, voltage,</text><text x="724" y="196" text-anchor="middle" font-size="12" fill="#6b625c">SoC</text>
+<rect x="790" y="75" width="210" height="130" rx="14" fill="#fff" stroke="#e8e2dc"/><text x="895" y="120" text-anchor="middle" font-weight="600" font-size="16">Android app</text><text x="895" y="146" text-anchor="middle" fill="#6b625c" font-size="12">Kotlin client: live data</text><text x="895" y="164" text-anchor="middle" fill="#6b625c" font-size="12">and the remaining distance</text>
+</g></svg>
+<svg class="diag diag-m" viewBox="0 0 360 490" role="img" aria-label="Block diagram: battery board and motor Hall sensor feed the ESP32, which sends data over BLE to an Android app">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b625c"/></marker></defs>
+<g font-family="DM Sans,sans-serif" font-size="14">
+<rect x="10" y="10" width="160" height="60" rx="12" fill="#fff" stroke="#e8e2dc"/><text x="90" y="36" text-anchor="middle" font-weight="600">Battery board</text><text x="90" y="55" text-anchor="middle" fill="#6b625c" font-size="12">no datasheet</text>
+<rect x="190" y="10" width="160" height="60" rx="12" fill="#fff" stroke="#e8e2dc"/><text x="270" y="36" text-anchor="middle" font-weight="600">Motor Hall sensor</text><text x="270" y="55" text-anchor="middle" fill="#6b625c" font-size="12">~50 ns glitches</text>
+<path d="M90 70 V120 Q90 150 140 150" fill="none" stroke="#6b625c" stroke-width="2" marker-end="url(#ar2)"/>
+<path d="M270 70 V120 Q270 150 220 150" fill="none" stroke="#6b625c" stroke-width="2" marker-end="url(#ar2)"/>
+<text x="84" y="105" text-anchor="end" font-size="12" font-weight="600">RS485</text><text x="84" y="121" text-anchor="end" font-size="11" fill="#6b625c">400 ms query</text><text x="84" y="136" text-anchor="end" font-size="11" fill="#6b625c">308-byte reply</text>
+<text x="276" y="105" font-size="12" font-weight="600">GPIO + timer</text><text x="276" y="121" font-size="11" fill="#6b625c">software filter,</text><text x="276" y="136" font-size="11" fill="#6b625c">100% removed</text>
+<rect x="40" y="165" width="280" height="130" rx="14" fill="#862B0D"/><text x="180" y="205" text-anchor="middle" fill="#fff" font-weight="600" font-size="17">ESP32</text><text x="180" y="230" text-anchor="middle" fill="#f6e9e3" font-size="12">replays the vendor app's commands,</text><text x="180" y="248" text-anchor="middle" fill="#f6e9e3" font-size="12">filters the Hall pulses,</text><text x="180" y="266" text-anchor="middle" fill="#f6e9e3" font-size="12">builds the BLE frame</text>
+<path d="M180 295 V380" fill="none" stroke="#6b625c" stroke-width="2" marker-end="url(#ar2)"/>
+<text x="196" y="330" font-size="12" font-weight="600">BLE GATT notify</text><text x="196" y="348" font-size="11" fill="#6b625c">12-byte frame:</text><text x="196" y="364" font-size="11" fill="#6b625c">speed, voltage, SoC</text>
+<rect x="40" y="385" width="280" height="90" rx="14" fill="#fff" stroke="#e8e2dc"/><text x="180" y="420" text-anchor="middle" font-weight="600">Android app</text><text x="180" y="441" text-anchor="middle" fill="#6b625c" font-size="12">Kotlin client: shows live data,</text><text x="180" y="458" text-anchor="middle" fill="#6b625c" font-size="12">computes remaining distance</text>
+</g></svg>

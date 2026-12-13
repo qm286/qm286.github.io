@@ -4,81 +4,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Syne:wght@600&display=swap" rel="stylesheet">
     <title>{{site.name}} - {{page.title}}</title>
+    <meta name="description" content="{{ site.hero.sub | escape }}">
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href={{"assets/styles.css" | relative_url}}>
+    <link rel="stylesheet" href={{"assets/redesign.css" | relative_url}}>
     {% if site.google_analytics %}
     {% include analytics.html %}
     {% endif %}
 </head>
 
 <body>
-    <div class="ap-container">
-        <div class="ap-header">
-            <img class="ap-avater" src={{"assets/images/" | append: site.avatar-filename | relative_url}}
-                alt="Avatar for {{site.name}}">
-            <div class="ap-header-info">
-                <h1 class="ap-title">{{site.name}}</h1>
-                <h3 class="ap-tagline">{{site.tagline}}</h3>
-                <div class="ap-social-header">
-                    <ul>
-                        {% if site.social['email']['visibility'] == true %}<li><a
-                                href="mailto:{{site.social['email']['mail']}}">Email</a></li>{% endif %}
-                        {% if site.social['linkedin']['visibility'] == true %}<li><a
-                                href="https://linkedin.com/in/{{site.social['linkedin']['handle']}}"
-                                target="_blank">LinkedIn</a></li>{% endif %}
-                        {% if site.social['github']['visibility'] == true %}<li><a
-                                href="https://github.com/{{site.social['github']['handle']}}" target="_blank">GitHub</a></li>{%
-                        endif %}
-                        {% if site.social['twitter']['visibility'] == true %}<li><a
-                                href="https://twitter.com/{{site.social['twitter']['handle']}}" target="_blank">Twitter</a></li>
-                        {% endif %}
-                    </ul>
-                </div>
-                <nav class="ap-nav">
-                    <ul>
-                        {% for item in site.navigation %}
-                        <li><a href={{item.url | relative_url}}
-                                class="{% if item.url == page.url %}ap-active{% endif %}">{{item.title}}</a></li>
-                        {% endfor %}
-                    </ul>
-                </nav>
-            </div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+        <div class="wrap">
+            <a class="brand" href="{{ '/' | relative_url }}">{{site.name}}</a>
+            <nav>
+                {% if page.layout == 'about' %}
+                <a class="h" href="#projects">Projects</a>
+                <a class="h" href="#experience">Experience</a>
+                <a class="h" href="#about">Education &amp; skills</a>
+                {% else %}
+                <a class="h" href="{{ '/' | relative_url }}#projects">&larr; All projects</a>
+                {% endif %}
+                {% if site.social['email']['visibility'] == true %}<a class="cta" href="mailto:{{site.social['email']['mail']}}">Email me</a>{% endif %}
+            </nav>
         </div>
+    </header>
 
-        <div class="ap-line"></div>
-
-        <div class="ap-content">
-            {{content}}
-        </div>
-
-        <div class="ap-line"></div>
-        <!-- FOOTER -->
-        <div class="ap-footer">
-            <div class="ap-social">
-                <ul>
-                    {% if site.social['email']['visibility'] == true %}<li><a
-                            href="mailto:{{site.social['email']['mail']}}">Email</a></li>{% endif %}
-                    {% if site.social['linkedin']['visibility'] == true %}<li><a
-                            href="https://linkedin.com/in/{{site.social['linkedin']['handle']}}"
-                            target="_blank">LinkedIn</a></li>{% endif %}
-                    {% if site.social['github']['visibility'] == true %}<li><a
-                            href="https://github.com/{{site.social['github']['handle']}}" target="_blank">GitHub</a>
-                    </li>{% endif %}
-                    {% if site.social['twitter']['visibility'] == true %}<li><a
-                            href="https://twitter.com/{{site.social['twitter']['handle']}}" target="_blank">Twitter</a>
-                    </li>{% endif %}
-                </ul>
-            </div>
-            <div class="ap-copyright">&copy Copyright 2024</div>
-        </div>
-    </div>
-
-
+    <main id="main" class="wrap{% if page.layout == 'project' %} cs{% endif %}">
+        {{content}}
+        <footer>
+            <span>{{site.name}} &middot; Buffalo, NY</span>
+            <span>
+                {% if site.social['email']['visibility'] == true %}<a href="mailto:{{site.social['email']['mail']}}">Email</a>{% endif %}
+                {% if site.social['github']['visibility'] == true %}&middot; <a href="https://github.com/{{site.social['github']['handle']}}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+                {% if site.social['linkedin']['visibility'] == true %}&middot; <a href="https://linkedin.com/in/{{site.social['linkedin']['handle']}}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+            </span>
+        </footer>
+    </main>
 </body>
 
 </html>

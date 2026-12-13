@@ -9,4 +9,7 @@ images:
   - assets/images/experience/company-b/img1.jpg
   - assets/images/experience/company-b/img2.png
 tags: [FreeRTOS, ESP32-S3, SPI, ESP-IDF, Low-level C/C++, Documenting]
+role: Research Assistant
+org: "WIRES Lab"
+result: "Maintained the ESP32-S3 firmware streaming 3 BNO086 sensor streams out at a validated <b>200 Hz</b>; zero FIFO overruns in 30–60 min runs."
 ---

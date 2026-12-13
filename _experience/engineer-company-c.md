@@ -10,4 +10,7 @@ images:
   - assets/images/experience/company-c/img2.jpg
   - assets/images/experience/company-c/img3.jpg
 tags: [SSH, Raspberry PI, Excel, GPS tracking, UART Protocol, U-blox software, GPS low-level, Documenting]
+role: Research Assistant
+org: "WN4SS Lab"
+result: "Transmission delay cut <b>50%</b> (10 ms → 5 ms) with a GPS timeclock."
 ---

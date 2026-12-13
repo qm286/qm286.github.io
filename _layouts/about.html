@@ -1,166 +1,94 @@
 ---
 layout: default
 ---
-<div class="ap-career-objective">
-    {{site.career-objective}}
-</div>
-
-{% if site.collection_option['projects']['visibility'] == true %}
-<div class="ap-line"></div>
-<!-- PROJECTS: the main (featured) project comes first, then supporting ones -->
-<div class="ap-block">
-    <p class="ap-subtitle">{{site.collection_option['projects']['label']}}</p>
-    {% assign sorted_projects = site.projects | sort: "order" %}
-    {% for project in sorted_projects %}
-    <div class="ap-project{% if project.featured %} ap-project--featured{% endif %}">
-        {% if project.featured %}<p class="ap-project-badge">Main project</p>{% endif %}
-        {% if project.thumbnails %}
-        <div class="ap-project-thumbnails">
-            {% for thumb in project.thumbnails %}
-            <a href="{{project.url}}"><img class="ap-project-thumbnail" src="{{thumb | relative_url}}" alt="{{project.title}}"/></a>
-            {% endfor %}
-        </div>
-        {% endif %}
-        <a class="ap-project-title" href="{{project.url}}">{{project.title}}</a>
-        <p class="ap-project-year">{{project.year}}</p>
-        <p class="ap-project-excerpt">{{project.excerpt}}</p>
-        {% if project.highlights %}
-        <ul class="ap-project-highlights">
-            {% for h in project.highlights %}<li>{{h}}</li>{% endfor %}
-        </ul>
-        {% endif %}
-        <p class="ap-project-tags">
-            {% for tag in project.tags %}
-            <span class="ap-project-chip">{{tag}}</span>
-            {% endfor %}
-        </p>
+<section class="intro">
+  <img src="{{ 'assets/images/' | append: site.avatar-filename | relative_url }}" alt="Avatar of {{ site.name }}" width="84" height="84">
+  <div>
+    <h1>{{ site.hero.headline }}</h1>
+    <p>{{ site.hero.sub }}</p>
+    <div class="pills">
+      <span class="pill on">Open to internships</span>
+      {% for pill in site.hero.pills %}<span class="pill">{{ pill }}</span>{% endfor %}
+      {% if site.social['github']['visibility'] == true %}<a class="pill" href="https://github.com/{{ site.social['github']['handle'] }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
     </div>
-    {% endfor %}
-</div>
-{% endif %}
+  </div>
+</section>
 
-{% if site.collection_option['experience']['visibility'] == true %}
-<div class="ap-line"></div>
-<!-- WORK EXPERIENCE -->
-<div class="ap-block">
-    <p class="ap-subtitle">{{site.collection_option['experience']['label']}}</p>
-    {% assign sorted_experience = site.experience | sort: "order" %}
-    {% for experience in sorted_experience %}
-    <div class="ap-experience">
-        <p class="ap-experience-title">{{experience.title}}, <a href="{{experience.institute-url}}">{{experience.institute}}</a></p>
-        <p class="ap-experience-year">{{experience.duration}}</p>
-        <div class="ap-experience-excerpt">{{experience.excerpt | markdownify}}</div>
-        <p class="ap-experience-tags">
-            {% for tag in experience.tags %}
-            <span class="ap-experience-chip">{{tag}}</span>
-            {% endfor %}
-        </p>
-        {% if experience.images %}
-        <div class="ap-experience-thumbnails{% if experience.images.size == 1 %} ap-experience-thumbnails--single{% endif %}">
-            {% for img in experience.images %}
-            <img src="{{img}}" alt=""/>
-            {% endfor %}
-        </div>
-        {% endif %}
+<section id="projects">
+{% assign sorted_projects = site.projects | sort: "order" %}
+{% for p in sorted_projects %}{% if p.featured %}
+<p class="label">Main project</p>
+<article class="hero">
+  <div class="txt">
+    <h2>{{ p.short_title | default: p.title }}</h2>
+    <p class="one">{{ p.lead }}</p>
+    <div class="stats">
+      {% for s in p.stats %}<div class="stat"><b>{{ s.value }}</b><span>{{ s.label }}</span></div>{% endfor %}
     </div>
-    {% endfor %}
-</div>
-{% endif %}
-
-{% if site.collection_option['education']['visibility'] == true %}
-<div class="ap-line"></div>
-<!-- EDUCATION -->
-<div class="ap-block">
-    <p class="ap-subtitle">{{site.collection_option['education']['label']}}</p>
-    {% for education in site.education %}
-    <div class="ap-education">
-        <p class="ap-education-degree">{{education.degree}}</p>
-        <p class="ap-education-institute">{{education.institute}}</p>
-        <p class="ap-education-year">{{education.duration}}</p>
-        <p class="ap-education-excerpt">{{education.excerpt}}</p>
+    <p class="flow">{{ p.flow }}</p>
+    <div class="btns">
+      <a class="btn p" href="{{ p.url | relative_url }}">Read the case study</a>
+      {% if p.project-url %}<a class="btn" href="{{ p.project-url }}" target="_blank" rel="noopener">Source code</a>{% endif %}
     </div>
-    {% endfor %}
+  </div>
+  <div class="pic">
+    <img class="main" src="{{ p.hero_image | relative_url }}" alt="{{ p.hero_alt }}" fetchpriority="high">
+    {% if p.hero_inset %}<img class="inset" src="{{ p.hero_inset | relative_url }}" alt="{{ p.hero_inset_alt }}">{% endif %}
+    <span class="cap">{{ p.hero_caption }}</span>
+  </div>
+</article>
+{% endif %}{% endfor %}
 
-</div>
-{% endif %}
-
-{% if site.collection_option['skills']['visibility'] == true %}
-<div class="ap-line"></div>
-<!-- SKILLS -->
-<div class="ap-block">
-    <p class="ap-subtitle">{{site.collection_option['skills']['label']}}</p>
-    {% for skill in site.skills %}
-    <div class="ap-skill">
-        <p class="ap-skill-category">{{skill.category}}</p>
-        <p class="ap-skill-tags">
-            {% for tag in skill.tags %}
-            <span class="ap-skill-chip">{{tag}}</span>
-            {% endfor %}
-        </p>
+<h3 class="sec">Also built</h3>
+<div class="grid2">
+{% for p in sorted_projects %}{% unless p.featured %}
+  <article class="card">
+    <div class="im"><img src="{{ p.card_image | relative_url }}" alt="{{ p.short_title | default: p.title }}" loading="lazy"></div>
+    <div class="b">
+      <h4>{{ p.short_title | default: p.title }}</h4>
+      <p class="res">{{ p.result }}</p>
+      <div class="tags">{% for c in p.chips %}<span class="tag">{{ c }}</span>{% endfor %}</div>
+      {% if p.did %}
+      <details><summary>What I did</summary><ul>{% for d in p.did %}<li>{{ d }}</li>{% endfor %}</ul></details>
+      {% endif %}
+      <a class="more" href="{{ p.url | relative_url }}">Full project &rarr;</a>
     </div>
-    {% endfor %}
+  </article>
+{% endunless %}{% endfor %}
 </div>
-{% endif %}
+</section>
 
-
-{% if site.collection_option['publications']['visibility'] == true %}
-<div class="ap-line"></div>
-<!-- PUBLICATIONS -->
-<div class="ap-block">
-    <p class="ap-subtitle">{{site.collection_option['publications']['label']}}</p>
-    {% for publication in site.publications reversed %}
-    <div class="ap-publication">
-        <a class="ap-publication-title" href="{{publication.url}}">{{publication.title}}</a>
-        <p class="ap-publication-year">{{publication.year}}</p>
-        <p class="ap-publication-excerpt">{{publication.excerpt}}</p>
-    </div>
-    {% endfor %}
+<section id="experience">
+<h3 class="sec">{{ site.collection_option['experience']['label'] }}</h3>
+{% assign sorted_experience = site.experience | sort: "order" %}
+<div class="tl">
+{% for e in sorted_experience %}
+  <div class="ex"><span class="d">{{ e.duration }}</span><h5>{{ e.role | default: e.title }}</h5><p class="o">{{ e.org | default: e.institute }}</p><p class="r">{{ e.result }}</p></div>
+{% endfor %}
 </div>
-{% endif %}
+<div class="more-ex"><details><summary>Full experience details</summary>
+{% for e in sorted_experience %}
+  <div class="exd"><b>{{ e.title }}, {{ e.institute }} ({{ e.duration }})</b>{{ e.excerpt }}</div>
+{% endfor %}
+</details></div>
+</section>
 
-{% if site.collection_option['volunteerexperience']['visibility'] == true %}
-<div class="ap-line"></div>
-<!-- VOLUNTEER EXPERIENCE -->
-<div class="ap-block">
-    <p class="ap-subtitle">{{site.collection_option['volunteerexperience']['label']}}</p>
-    {% for experience in site.volunteerexperience %}
-    <div class="ap-experience">
-        <p class="ap-experience-title">{{experience.title}}, <a href="{{experience.institute-url}}">{{experience.institute}}</a></p>
-        <p class="ap-experience-year">{{experience.duration}}</p>
-        <div class="ap-experience-excerpt">{{experience.excerpt | markdownify}}</div>
-    </div>
+<section id="about">
+<h3 class="sec">Education &amp; skills</h3>
+<div class="two">
+  <div class="box">
+    {% assign sorted_edu = site.education | sort: "order" %}
+    {% for e in sorted_edu %}
+    <h5{% unless forloop.first %} style="margin-top:10px"{% endunless %}>{{ e.degree }}</h5>
+    <p>{{ e.institute }} &middot; {{ e.duration }}</p>
     {% endfor %}
-</div>
-{% endif %}
-
-{% if site.collection_option['certifications']['visibility'] == true %}
-<div class="ap-line"></div>
-<!-- CERTIFICATIONS -->
-<div class="ap-block">
-    <p class="ap-subtitle">{{site.collection_option['certifications']['label']}}</p>
-    {% for certificate in site.certifications reversed %}
-    <div class="ap-certification">
-        <a class="ap-certification-title" href="{{certificate.certificate_url}}"
-            target="_blank">{{certificate.title}}</a>
-        <p class="ap-certification-institute">{{certificate.institute}}</p>
-        <p class="ap-certification-year">{{certificate.year}}</p>
-        <p class="ap-certification-excerpt">{{certificate.excerpt}}</p>
-    </div>
+    <details><summary>Coursework</summary><p style="margin-top:8px">{{ sorted_edu.first.excerpt }}</p></details>
+  </div>
+  <div class="box">
+    {% assign sorted_skills = site.skills | sort: "order" %}
+    {% for s in sorted_skills %}
+    <div class="sk"><span class="k">{{ s.category }}</span>{% for t in s.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
     {% endfor %}
+  </div>
 </div>
-{% endif %}
-
-{% if site.collection_option['achievements']['visibility'] == true %}
-<div class="ap-line"></div>
-<!-- ACHIEVEMENTS -->
-<div class="ap-block">
-    <p class="ap-subtitle">{{site.collection_option['achievements']['label']}}</p>
-    {% for achievement in site.achievements reversed %}
-    <div class="ap-achievement">
-        <p class="ap-achievement-title">{{achievement.title}}</p>
-        <p class="ap-achievement-year">{{achievement.year}}</p>
-        <p class="ap-achievement-excerpt">{{achievement.excerpt}}</p>
-    </div>
-    {% endfor %}
-</div>
-{% endif %}
+</section>

@@ -1,32 +1,37 @@
 ---
 layout: default
 ---
+<p class="label" style="margin-top:22px">{% if page.featured %}Main project &middot; {% endif %}{{ page.year }}</p>
+<h1>{{ page.short_title | default: page.title }}</h1>
+{% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
 
-<h2 class="ap-project-title-single">{{page.title}}</h2>
-<p class="ap-project-timestamp-single">{{page.year}}</p>
-
-{% if content %}
-<div class="ap-project-content">
-    
-    {{content}}
+{% if page.summary %}
+<div class="sum">
+  <div><small>What it is</small>{{ page.summary.what }}</div>
+  <div><small>What I did</small>{{ page.summary.did }}</div>
+  <div><small>Result</small>{{ page.summary.result }}</div>
 </div>
+{% endif %}
+
+{% if page.diagram %}
+<figure class="fig">
+  {% include {{ page.diagram }} %}
+  <figcaption>{{ page.diagram_caption }}</figcaption>
+</figure>
 {% endif %}
 
 {% if page.images %}
-<div class="ap-project-gallery">
-    {% for image in page.images %}
-    <figure class="ap-project-gallery-item">
-        <img src="{{image.src | relative_url}}" alt="{{image.caption}}"/>
-        {% if image.caption %}<figcaption class="ap-project-gallery-caption">{{image.caption}}</figcaption>{% endif %}
-    </figure>
-    {% endfor %}
+<div class="gal{% if page.images.size == 3 or page.images.size == 6 %} n3{% endif %}">
+  {% for image in page.images %}
+  <figure><a href="{{ image.src | relative_url }}" target="_blank" rel="noopener"><img src="{{ image.src | relative_url }}" alt="{{ image.caption }}"></a>{% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}</figure>
+  {% endfor %}
 </div>
 {% endif %}
 
-{% if page.project-url %}
-<p class="ap-project-url-single">URL: <a href="{{page.project-url}}" target="_blank">{{page.project-url}}</a></p>
-{% endif %}
+<div class="ap-project-content">
+{{ content }}
+</div>
 
-{% if site.disqus.shortname %}
-  {% include disqus.html %}
+{% if page.project-url %}
+<p style="margin-top:18px"><a class="btn" href="{{ page.project-url }}" target="_blank" rel="noopener">Source code</a></p>
 {% endif %}

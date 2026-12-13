@@ -1,6 +1,13 @@
 name: Minh Tran
 tagline: Embedded Firmware and Hardware
 career-objective: "I build embedded hardware and firmware that lets machines report what is happening inside them. My main project is battery and speed telemetry for an electric scooter: an ESP32 streams live data to an Android app, built from an undocumented battery protocol I reverse-engineered and a noisy motor sensor I cleaned up in software. I am an Electrical Engineering student at the University at Buffalo (Class of 2028) looking for embedded, hardware and robotics internships."
+hero:
+  headline: "I build embedded hardware and firmware that lets machines report what is happening inside them."
+  sub: "Electrical Engineering student, University at Buffalo (Class of 2028). Looking for embedded, hardware and robotics internships."
+  pills:
+    - "ESP32 · STM32 · FreeRTOS"
+    - "BLE · RS485 · SPI · I²C · UART"
+    - "KiCad · Altium"
 color-theme: red # red or blue
 avatar-filename: minh-tran-ava.jpg
 url: https://qm286.github.io/qm286.io/

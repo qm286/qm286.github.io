@@ -10,4 +10,7 @@ images:
   - assets/images/experience/company-e/img2.jpg
   - assets/images/experience/company-e/img3.jpg
 tags: [Robotics Mentoring, Arduino, OnShape CAD, Public Relation, Event Organizer, Electrical Wiring]
+role: Club President
+org: "Young Creation Club"
+result: "Led a <b>10-member</b> board; ran a contest for 40+ students."
 ---
