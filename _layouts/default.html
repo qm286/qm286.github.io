@@ -29,6 +29,7 @@
                 {% else %}
                 <a class="h" href="{{ '/' | relative_url }}#projects">&larr; All projects</a>
                 {% endif %}
+                {% if site.resume %}<a class="h2 rs" href="{{ site.resume | relative_url }}" download="Minh_Tran_Resume.pdf">Resume (PDF)</a>{% endif %}
                 {% if site.social['github']['visibility'] == true %}<a class="h2" href="https://github.com/{{site.social['github']['handle']}}" target="_blank" rel="noopener">GitHub</a>{% endif %}
                 {% if site.social['linkedin']['visibility'] == true %}<a class="h2" href="https://linkedin.com/in/{{site.social['linkedin']['handle']}}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
                 {% if site.social['email']['visibility'] == true %}<a class="cta" href="mailto:{{site.social['email']['mail']}}">{{site.social['email']['mail']}}</a>{% endif %}
@@ -42,6 +43,7 @@
             <span>{{site.name}} &middot; Buffalo, NY</span>
             <span>
                 {% if site.social['email']['visibility'] == true %}<a href="mailto:{{site.social['email']['mail']}}">Email</a>{% endif %}
+                {% if site.resume %}&middot; <a href="{{ site.resume | relative_url }}" download="Minh_Tran_Resume.pdf">Resume</a>{% endif %}
                 {% if site.social['github']['visibility'] == true %}&middot; <a href="https://github.com/{{site.social['github']['handle']}}" target="_blank" rel="noopener">GitHub</a>{% endif %}
                 {% if site.social['linkedin']['visibility'] == true %}&middot; <a href="https://linkedin.com/in/{{site.social['linkedin']['handle']}}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
             </span>

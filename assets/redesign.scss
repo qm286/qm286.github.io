@@ -134,7 +134,11 @@ footer{margin:40px 0 30px;padding-top:18px;border-top:1px solid var(--line);disp
 .bar .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:8px}
 .bar nav{margin-left:0;width:100%;gap:8px}
 .bar nav a.h{display:none}
-.bar nav a.h2,.bar nav a.cta{flex:1 1 0;text-align:center;padding:8px 6px;font-size:13px;white-space:nowrap}
-.bar nav a.cta{flex:2 1 0}
+.bar nav{flex-wrap:wrap}
+.bar nav a.h2{flex:1 1 0;text-align:center;padding:8px 6px;font-size:13px;white-space:nowrap}
+.bar nav a.cta{flex:1 1 100%;text-align:center;padding:9px 6px;font-size:14px}
 .intro{padding-top:12px}
 }
+
+.bar nav a.h2.rs{border-color:var(--acc);color:var(--acc)}
+.bar nav a.h2.rs:hover{background:var(--acc);color:#fff}
